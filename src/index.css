@@ -1,0 +1,548 @@
+@import "tailwindcss";
+
+/* Match ThemeProvider: only apply `dark:` utilities when `.dark` is present (not OS preference). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------- */
+/* Base layout */
+/* -------------------------------------------------------------------------- */
+html {
+  /* Avoid horizontal jump when a vertical scrollbar appears (e.g. custom selects). */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #05010a;
+}
+
+#root {
+  min-height: 100vh;
+  background: #05010a;
+}
+
+/* Optional shared form control look (auth screens + future settings) */
+.inputStyle {
+  @apply w-full p-4 rounded-xl outline-none transition;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--input-text);
+}
+.inputStyle:focus {
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 3px var(--input-focus-ring);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Theme tokens — swap values here when wiring a design system / API theme */
+/* -------------------------------------------------------------------------- */
+.eth-bg {
+  transition: background 0.45s ease, color 0.35s ease;
+  position: relative;
+  min-height: 100vh;
+  /* Default to dark token fallbacks before .dark / .light applies */
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --input-text: #f9fafb;
+  --input-focus-border: #a78bfa;
+  --input-focus-ring: rgba(167, 139, 250, 0.25);
+}
+
+/* DARK — deep vault + violet / cyan liquidity accents */
+.eth-bg.dark {
+  --dash-text: #f4f4f5;
+  --dash-text-muted: #a1a1aa;
+  --dash-text-subtle: #71717a;
+  --dash-surface: rgba(255, 255, 255, 0.04);
+  --dash-surface-2: rgba(0, 0, 0, 0.35);
+  --dash-border: rgba(255, 255, 255, 0.1);
+  --dash-border-strong: rgba(167, 139, 250, 0.35);
+  --dash-sidebar-bg: rgba(8, 4, 18, 0.92);
+  --dash-header-bg: rgba(5, 1, 10, 0.78);
+  --dash-glow-purple: rgba(139, 92, 246, 0.45);
+  --dash-glow-cyan: rgba(34, 211, 238, 0.35);
+  --dash-ring-live: rgba(52, 211, 153, 0.65);
+  color: var(--dash-text);
+  background:
+    radial-gradient(ellipse 120% 80% at 10% -10%, rgba(124, 58, 237, 0.22), transparent 50%),
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(6, 182, 212, 0.12), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(91, 33, 182, 0.15), transparent 55%),
+    #05010a;
+}
+
+/* LIGHT — clean canvas (no grid stripes); depth from soft blooms + card shadow */
+.eth-bg.light {
+  --dash-text: #0c1222;
+  --dash-text-muted: #3d4a63;
+  --dash-text-subtle: #5c6b86;
+  --dash-surface: rgba(255, 255, 255, 0.92);
+  --dash-surface-2: rgba(248, 250, 255, 0.98);
+  --dash-border: rgba(67, 56, 202, 0.22);
+  --dash-border-strong: rgba(55, 48, 163, 0.42);
+  --dash-sidebar-bg: rgba(255, 255, 255, 0.97);
+  --dash-header-bg: rgba(255, 255, 255, 0.82);
+  --dash-glow-purple: rgba(79, 70, 229, 0.28);
+  --dash-glow-cyan: rgba(8, 145, 178, 0.22);
+  --dash-ring-live: rgba(5, 150, 105, 0.5);
+  color: var(--dash-text);
+  --input-bg: #ffffff;
+  --input-border: rgba(15, 23, 42, 0.1);
+  --input-text: #0f172a;
+  --input-focus-border: #4f46e5;
+  --input-focus-ring: rgba(79, 70, 229, 0.18);
+  background:
+    radial-gradient(ellipse 90% 70% at 15% -5%, rgba(99, 102, 241, 0.14), transparent 52%),
+    radial-gradient(ellipse 70% 55% at 95% 15%, rgba(14, 165, 233, 0.11), transparent 48%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(124, 58, 237, 0.06), transparent 55%),
+    linear-gradient(180deg, #fbfcff 0%, #f4f6fb 45%, #eef1f8 100%);
+}
+
+/* subtle noise (both themes) */
+.eth-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dashboard utility classes — use these instead of hard-coded white/gray */
+/* -------------------------------------------------------------------------- */
+.dash-text {
+  color: var(--dash-text);
+}
+.dash-text-muted {
+  color: var(--dash-text-muted);
+}
+.dash-text-subtle {
+  color: var(--dash-text-subtle);
+}
+/* Use with Tailwind border width utilities, e.g. `border border-dash` */
+.border-dash {
+  border-color: var(--dash-border);
+}
+.border-dash-strong {
+  border-color: var(--dash-border-strong);
+}
+
+/* AdminWithdrawalPage — card shadows in plain CSS (reliable vs long Tailwind arbitrary + color-mix) */
+.withdrawal-type-card {
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.eth-bg.dark .withdrawal-type-card--violet {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 28px -14px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(167, 139, 250, 0.2),
+    0 12px 40px -18px rgba(124, 58, 237, 0.35);
+}
+
+.eth-bg.dark .withdrawal-type-card--violet:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 36px -14px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(167, 139, 250, 0.32),
+    0 18px 48px -14px rgba(124, 58, 237, 0.45);
+}
+
+.eth-bg.dark .withdrawal-type-card--violet[data-active="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(167, 139, 250, 0.45),
+    0 14px 44px -12px rgba(124, 58, 237, 0.55),
+    0 24px 56px -20px rgba(139, 92, 246, 0.35);
+}
+
+.eth-bg.dark .withdrawal-type-card--violet[data-active="true"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(192, 181, 253, 0.5),
+    0 18px 48px -12px rgba(124, 58, 237, 0.6),
+    0 28px 64px -18px rgba(139, 92, 246, 0.4);
+}
+
+.eth-bg.light .withdrawal-type-card--violet {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 24px -12px rgba(67, 56, 202, 0.12),
+    0 0 0 1px rgba(79, 70, 229, 0.14),
+    0 10px 32px -14px rgba(99, 102, 241, 0.15);
+}
+
+.eth-bg.light .withdrawal-type-card--violet:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 32px -12px rgba(67, 56, 202, 0.16),
+    0 0 0 1px rgba(79, 70, 229, 0.22),
+    0 14px 40px -12px rgba(99, 102, 241, 0.2);
+}
+
+.eth-bg.light .withdrawal-type-card--violet[data-active="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(79, 70, 229, 0.35),
+    0 12px 36px -10px rgba(67, 56, 202, 0.18),
+    0 20px 48px -14px rgba(99, 102, 241, 0.22);
+}
+
+.eth-bg.light .withdrawal-type-card--violet[data-active="true"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(67, 56, 202, 0.42),
+    0 16px 44px -10px rgba(67, 56, 202, 0.22),
+    0 22px 52px -14px rgba(99, 102, 241, 0.26);
+}
+
+.eth-bg.dark .withdrawal-type-card--cyan {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 28px -14px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(34, 211, 238, 0.18),
+    0 12px 40px -18px rgba(6, 182, 212, 0.28);
+}
+
+.eth-bg.dark .withdrawal-type-card--cyan:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 36px -14px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(34, 211, 238, 0.28),
+    0 18px 48px -14px rgba(6, 182, 212, 0.38);
+}
+
+.eth-bg.dark .withdrawal-type-card--cyan[data-active="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(34, 211, 238, 0.38),
+    0 14px 44px -12px rgba(6, 182, 212, 0.45),
+    0 24px 56px -20px rgba(34, 211, 238, 0.22);
+}
+
+.eth-bg.dark .withdrawal-type-card--cyan[data-active="true"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(103, 232, 249, 0.45),
+    0 18px 48px -12px rgba(6, 182, 212, 0.52),
+    0 28px 64px -18px rgba(34, 211, 238, 0.28);
+}
+
+.eth-bg.light .withdrawal-type-card--cyan {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 24px -12px rgba(8, 145, 178, 0.1),
+    0 0 0 1px rgba(14, 165, 233, 0.16),
+    0 10px 32px -14px rgba(6, 182, 212, 0.12);
+}
+
+.eth-bg.light .withdrawal-type-card--cyan:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 32px -12px rgba(8, 145, 178, 0.14),
+    0 0 0 1px rgba(14, 165, 233, 0.22),
+    0 14px 40px -12px rgba(6, 182, 212, 0.16);
+}
+
+.eth-bg.light .withdrawal-type-card--cyan[data-active="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(8, 145, 178, 0.32),
+    0 12px 36px -10px rgba(14, 165, 233, 0.14),
+    0 20px 48px -14px rgba(6, 182, 212, 0.14);
+}
+
+.eth-bg.light .withdrawal-type-card--cyan[data-active="true"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(8, 145, 178, 0.4),
+    0 16px 44px -10px rgba(14, 165, 233, 0.18),
+    0 22px 52px -14px rgba(6, 182, 212, 0.18);
+}
+
+.dash-card {
+  border-radius: 1rem;
+  border: 1px solid var(--dash-border);
+  background: var(--dash-surface);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.08),
+    0 0 0 1px color-mix(in srgb, var(--dash-border-strong) 25%, transparent);
+}
+
+.eth-bg.dark .dash-card {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 40px -12px var(--dash-glow-purple);
+}
+
+.eth-bg.light .dash-card {
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.06),
+    0 12px 32px -8px rgba(67, 56, 202, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+}
+
+.dash-card-inner {
+  border-radius: 0.75rem;
+  border: 1px solid var(--dash-border);
+  background: var(--dash-surface-2);
+}
+
+/* EthereumPortal.jsx — deep jewel base + cyan edge + specular sweep */
+.ethereum-portal {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% 120%, rgba(34, 211, 238, 0.45), transparent 55%),
+    radial-gradient(ellipse 70% 90% at 0% 50%, rgba(167, 139, 250, 0.35), transparent 50%),
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(236, 72, 153, 0.12), transparent 45%),
+    linear-gradient(145deg, #1e0539 0%, #4c1d95 32%, #5b21b6 55%, #164e63 92%, #0c4a6e 100%);
+  box-shadow:
+    0 14px 44px -12px rgba(76, 29, 149, 0.65),
+    0 0 56px -16px rgba(34, 211, 238, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.eth-bg.light .ethereum-portal {
+  background:
+    radial-gradient(ellipse 90% 100% at 50% 110%, rgba(45, 212, 191, 0.35), transparent 52%),
+    radial-gradient(ellipse 75% 90% at -5% 40%, rgba(129, 140, 248, 0.45), transparent 50%),
+    radial-gradient(ellipse 65% 80% at 105% -5%, rgba(192, 132, 252, 0.25), transparent 48%),
+    linear-gradient(135deg, #312e81 0%, #4f46e5 38%, #7c3aed 62%, #0f766e 100%);
+  box-shadow:
+    0 16px 40px -10px rgba(67, 56, 202, 0.4),
+    0 0 48px -12px rgba(20, 184, 166, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+}
+
+/* Flush tile inside admin card — no corner radius */
+.ethereum-portal--square {
+  border-radius: 0;
+}
+
+.ethereum-portal__mesh {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.04) 0.5px,
+    transparent 0.5px
+  );
+  background-size: 10px 10px;
+  pointer-events: none;
+}
+
+.ethereum-portal__glow {
+  position: absolute;
+  width: 55%;
+  height: 140%;
+  border-radius: 50%;
+  filter: blur(36px);
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.ethereum-portal__glow--left {
+  left: -12%;
+  top: -35%;
+  background: rgba(167, 139, 250, 0.5);
+}
+
+.ethereum-portal__glow--right {
+  right: -15%;
+  bottom: -40%;
+  background: rgba(34, 211, 238, 0.4);
+}
+
+.eth-bg.light .ethereum-portal__glow--left {
+  background: rgba(165, 180, 252, 0.55);
+}
+
+.eth-bg.light .ethereum-portal__glow--right {
+  background: rgba(45, 212, 191, 0.45);
+}
+
+.ethereum-portal__title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(0.9375rem, 2.2vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fafafa;
+  text-shadow:
+    0 0 24px rgba(255, 255, 255, 0.35),
+    0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.eth-bg.light .ethereum-portal__title {
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(15, 23, 42, 0.25);
+}
+
+.ethereum-portal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* EthereumPortal — static banner (no route / no link) */
+.ethereum-portal--static {
+  cursor: default;
+  user-select: none;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 14px 44px -12px rgba(76, 29, 149, 0.65),
+    0 0 56px -16px rgba(34, 211, 238, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px rgba(167, 139, 250, 0.12);
+}
+
+.eth-bg.light .ethereum-portal--static {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 16px 40px -10px rgba(67, 56, 202, 0.4),
+    0 0 48px -12px rgba(20, 184, 166, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+    inset 0 0 0 1px rgba(165, 180, 252, 0.2);
+}
+
+/* Notifications feed — themed track/thumb (no default bright scrollbar) */
+.notifications-feed-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--dash-border-strong) 55%, transparent) transparent;
+}
+.notifications-feed-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+.notifications-feed-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.notifications-feed-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--dash-border-strong) 65%, var(--dash-glow-purple));
+  border-radius: 9999px;
+}
+.notifications-feed-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--dash-border-strong) 45%, var(--dash-glow-cyan));
+}
+
+/* Action card tone presets — pair with .action-card-tone-* on the button */
+.action-card-tone-0 {
+  --ac-tint-from: rgba(124, 58, 237, 0.2);
+  --ac-tint-to: rgba(34, 211, 238, 0.12);
+  --ac-border: rgba(167, 139, 250, 0.45);
+  --ac-shadow: 0 10px 36px -8px rgba(124, 58, 237, 0.45), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+}
+.action-card-tone-1 {
+  --ac-tint-from: rgba(6, 182, 212, 0.18);
+  --ac-tint-to: rgba(99, 102, 241, 0.12);
+  --ac-border: rgba(34, 211, 238, 0.4);
+  --ac-shadow: 0 10px 36px -8px rgba(6, 182, 212, 0.4), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+}
+.action-card-tone-2 {
+  --ac-tint-from: rgba(236, 72, 153, 0.15);
+  --ac-tint-to: rgba(168, 85, 247, 0.14);
+  --ac-border: rgba(232, 121, 249, 0.4);
+  --ac-shadow: 0 10px 36px -8px rgba(192, 38, 211, 0.35), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+}
+.action-card-tone-3 {
+  --ac-tint-from: rgba(52, 211, 153, 0.14);
+  --ac-tint-to: rgba(45, 212, 191, 0.1);
+  --ac-border: rgba(52, 211, 153, 0.38);
+  --ac-shadow: 0 10px 36px -8px rgba(16, 185, 129, 0.35), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+}
+.action-card-tone-4 {
+  --ac-tint-from: rgba(251, 191, 36, 0.14);
+  --ac-tint-to: rgba(249, 115, 22, 0.1);
+  --ac-border: rgba(251, 191, 36, 0.42);
+  --ac-shadow: 0 10px 36px -8px rgba(245, 158, 11, 0.38), 0 4px 16px -4px rgba(0, 0, 0, 0.35);
+}
+
+.eth-bg.light .action-card-tone-0 {
+  --ac-shadow: 0 12px 32px -8px rgba(79, 70, 229, 0.22), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+}
+.eth-bg.light .action-card-tone-1 {
+  --ac-shadow: 0 12px 32px -8px rgba(8, 145, 178, 0.2), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+}
+.eth-bg.light .action-card-tone-2 {
+  --ac-shadow: 0 12px 32px -8px rgba(192, 38, 211, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+}
+.eth-bg.light .action-card-tone-3 {
+  --ac-shadow: 0 12px 32px -8px rgba(5, 150, 105, 0.2), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+}
+.eth-bg.light .action-card-tone-4 {
+  --ac-shadow: 0 12px 32px -8px rgba(217, 119, 6, 0.2), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+}
+
+/* Richer lift on hover — uses tone vars from parent .action-card-tone-* */
+.action-card-interactive:enabled:hover {
+  box-shadow: var(--ac-shadow), 0 22px 48px -14px var(--ac-tint-from);
+  filter: saturate(1.06);
+}
+.action-card-interactive:enabled:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* QuickActionRouteCard (<Link>) — same lift as action buttons */
+a.quick-action-route-card:hover {
+  box-shadow: var(--ac-shadow), 0 22px 48px -14px var(--ac-tint-from);
+  filter: saturate(1.06);
+}
+a.quick-action-route-card:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+/* Sidebar / header chrome */
+.dash-sidebar-shell {
+  background: var(--dash-sidebar-bg);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--dash-border);
+  box-shadow: 4px 0 32px rgba(0, 0, 0, 0.12);
+}
+
+.eth-bg.dark .dash-sidebar-shell {
+  box-shadow: 4px 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.dash-header-shell {
+  background: var(--dash-header-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--dash-border);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--dash-border-strong) 40%, transparent);
+}
+
+/* Live pill */
+.dash-live-dot {
+  box-shadow: 0 0 10px var(--dash-ring-live);
+}
+
