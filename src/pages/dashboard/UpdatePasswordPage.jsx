@@ -110,6 +110,7 @@ export default function UpdatePasswordPage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="ocean"
       headerBackTo="/settings"
       headerBackLabel="Settings"
     >

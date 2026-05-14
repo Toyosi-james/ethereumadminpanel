@@ -1,21 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { HARDCODED_LEDGER_ROWS } from "../../api/dashboardLedger";
 
 /**
  * Paginated ledger table (client slice by default).
- * Backend: for server-driven pages, pass only `rows` for the current page + `totalCount`
- * and wire `onPageChange` to fetch the next slice instead of local slicing.
+ * Default rows mirror {@link HARDCODED_LEDGER_ROWS}; `DashboardHome` hydrates via {@link fetchDashboardLedgerPage}.
+ * Server mode: pass only `rows` for the current page + `totalCount` and wire `onPageChange` to fetch the next slice.
  */
-const PLACEHOLDER_ROWS = [
-  { id: "1", date: "May 2, 2026", amount: "$1,200.00", status: "Success", txHash: "0x71ce…9a2f", direction: "in" },
-  { id: "2", date: "May 2, 2026", amount: "$340.00", status: "Pending", txHash: "0x3a12…e8bc", direction: "out" },
-  { id: "3", date: "May 1, 2026", amount: "$89.50", status: "Success", txHash: "0xb91a…441e", direction: "in" },
-  { id: "4", date: "Apr 30, 2026", amount: "$2,010.00", status: "Failed", txHash: "0x0dd4…22a1", direction: "out" },
-  { id: "5", date: "Apr 29, 2026", amount: "$512.00", status: "Success", txHash: "0x9f2c…01ab", direction: "in" },
-  { id: "6", date: "Apr 28, 2026", amount: "$120.00", status: "Pending", txHash: "0x44aa…77ce", direction: "out" },
-  { id: "7", date: "Apr 27, 2026", amount: "$3,400.00", status: "Success", txHash: "0xcc10…55ff", direction: "in" },
-  { id: "8", date: "Apr 26, 2026", amount: "$75.20", status: "Success", txHash: "0x01ab…90dd", direction: "in" },
-];
 
 function statusStyles(status) {
   const s = String(status).toLowerCase();
@@ -29,7 +20,7 @@ function statusStyles(status) {
 }
 
 export default function TransactionTable({
-  rows = PLACEHOLDER_ROWS,
+  rows = HARDCODED_LEDGER_ROWS,
   /** Rows per page — keep small on dashboard; raise when embedding full-page */
   pageSize = 3,
   /** Server mode: total rows across all pages; omit to use rows.length */

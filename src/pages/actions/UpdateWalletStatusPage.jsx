@@ -3,6 +3,7 @@ import { AlertCircle, Check, CheckCircle2, ChevronDown, KeyRound, Loader2, Walle
 import { useTheme } from "../../context/ThemeContext";
 import StandaloneActionLayout from "../../components/layout/StandaloneActionLayout";
 import ConsoleFooter from "../../components/layout/ConsoleFooter";
+import { OPERATIONAL_MARQUEE_SCOPES } from "../../api/operationalMarquee";
 import {
   fetchUpdateWalletStatus,
   getWalletStatusUpdateErrorMessage,
@@ -30,147 +31,6 @@ function FieldShell({ dark, children }) {
       {children}
     </div>
   );
-}
-
-function OceanMotionBackdrop({ dark }) {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return undefined;
-
-    const ctx = canvas.getContext("2d", { alpha: true });
-    if (!ctx) return undefined;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let rafId = 0;
-    let running = true;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function resize() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw(timeMs) {
-      const t = timeMs * 0.00022;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-
-      ctx.clearRect(0, 0, w, h);
-
-      const base = ctx.createLinearGradient(0, 0, 0, h);
-      if (dark) {
-        base.addColorStop(0, "rgba(34, 211, 238, 0.035)");
-        base.addColorStop(0.45, "rgba(124, 58, 237, 0.045)");
-        base.addColorStop(1, "rgba(15, 23, 42, 0.08)");
-      } else {
-        base.addColorStop(0, "rgba(56, 189, 248, 0.04)");
-        base.addColorStop(0.45, "rgba(139, 92, 246, 0.045)");
-        base.addColorStop(1, "rgba(148, 163, 184, 0.055)");
-      }
-      ctx.fillStyle = base;
-      ctx.fillRect(0, 0, w, h);
-
-      drawWaveLayer(ctx, {
-        w,
-        h,
-        yBase: h * 0.34,
-        amplitude: h * 0.03,
-        wavelength: w * 0.62,
-        speed: 0.62,
-        phase: t,
-        fill: dark ? "rgba(99, 102, 241, 0.08)" : "rgba(99, 102, 241, 0.06)",
-        stroke: dark ? "rgba(196, 181, 253, 0.2)" : "rgba(109, 40, 217, 0.16)",
-      });
-
-      drawWaveLayer(ctx, {
-        w,
-        h,
-        yBase: h * 0.56,
-        amplitude: h * 0.045,
-        wavelength: w * 0.88,
-        speed: 0.48,
-        phase: t + 1.9,
-        fill: dark ? "rgba(34, 211, 238, 0.065)" : "rgba(56, 189, 248, 0.055)",
-        stroke: dark ? "rgba(125, 211, 252, 0.22)" : "rgba(8, 145, 178, 0.14)",
-      });
-
-      drawWaveLayer(ctx, {
-        w,
-        h,
-        yBase: h * 0.78,
-        amplitude: h * 0.055,
-        wavelength: w * 1.05,
-        speed: 0.37,
-        phase: t + 3.4,
-        fill: dark ? "rgba(14, 165, 233, 0.06)" : "rgba(14, 165, 233, 0.05)",
-        stroke: dark ? "rgba(56, 189, 248, 0.15)" : "rgba(2, 132, 199, 0.12)",
-      });
-    }
-
-    function tick(now) {
-      if (!running) return;
-      draw(now);
-      rafId = requestAnimationFrame(tick);
-    }
-
-    resize();
-    draw(0);
-
-    if (!prefersReduced) {
-      rafId = requestAnimationFrame(tick);
-    }
-
-    window.addEventListener("resize", resize);
-    return () => {
-      running = false;
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
-    };
-  }, [dark]);
-
-  return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
-      <canvas ref={canvasRef} className="h-full w-full opacity-75 blur-[1.5px]" />
-      <div
-        className={`absolute inset-0 ${
-          dark
-            ? "bg-[radial-gradient(ellipse_at_30%_15%,rgba(34,211,238,0.06),transparent_48%),radial-gradient(ellipse_at_70%_35%,rgba(124,58,237,0.08),transparent_52%)]"
-            : "bg-[radial-gradient(ellipse_at_30%_15%,rgba(56,189,248,0.06),transparent_48%),radial-gradient(ellipse_at_70%_35%,rgba(139,92,246,0.06),transparent_52%)]"
-        }`}
-      />
-    </div>
-  );
-}
-
-function drawWaveLayer(ctx, { w, h, yBase, amplitude, wavelength, speed, phase, fill, stroke }) {
-  ctx.beginPath();
-  ctx.moveTo(0, yBase);
-  for (let x = 0; x <= w; x += 8) {
-    const y = yBase + Math.sin((x / wavelength) * Math.PI * 2 + phase * speed) * amplitude;
-    ctx.lineTo(x, y);
-  }
-  ctx.lineTo(w, h);
-  ctx.lineTo(0, h);
-  ctx.closePath();
-  ctx.fillStyle = fill;
-  ctx.fill();
-
-  ctx.beginPath();
-  for (let x = 0; x <= w; x += 8) {
-    const y = yBase + Math.sin((x / wavelength) * Math.PI * 2 + phase * speed) * amplitude;
-    if (x === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  ctx.strokeStyle = stroke;
-  ctx.lineWidth = 1.2;
-  ctx.stroke();
 }
 
 const BOOL_OPTIONS = [
@@ -355,13 +215,22 @@ export default function UpdateWalletStatusPage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="ocean"
       headerBackTo="/dashboard"
       headerBackLabel="Operational overview"
+      marqueeScope={OPERATIONAL_MARQUEE_SCOPES.updateWalletStatus}
     >
       <div className="relative flex min-h-0 w-full flex-1 flex-col">
-        <OceanMotionBackdrop dark={dark} />
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-0 py-10 sm:py-14">
           <div className="w-full max-w-md text-center">
+            <div
+              className={`pointer-events-none absolute left-1/2 top-1/2 h-[20rem] w-[min(86vw,34rem)] -translate-x-1/2 -translate-y-[55%] rounded-full blur-3xl ${
+                dark
+                  ? "bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.17)_0%,rgba(99,102,241,0.14)_44%,transparent_74%)]"
+                  : "bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.2)_0%,rgba(129,140,248,0.14)_46%,transparent_76%)]"
+              }`}
+              aria-hidden
+            />
             <form
               onSubmit={handleSubmit}
               autoComplete="off"

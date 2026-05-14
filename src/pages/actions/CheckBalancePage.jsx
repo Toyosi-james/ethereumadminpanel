@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ChevronRight, Coins, Wallet } from "lucide-react";
 import StandaloneActionLayout from "../../components/layout/StandaloneActionLayout";
 import ConsoleFooter from "../../components/layout/ConsoleFooter";
+import { OPERATIONAL_MARQUEE_SCOPES } from "../../api/operationalMarquee";
 
 const TONE = {
   violet: {
@@ -73,7 +74,11 @@ function BalanceTypeCard({ to, title, icon: Icon, tone }) {
 
 export default function CheckBalancePage() {
   return (
-    <StandaloneActionLayout footer={<ConsoleFooter />}>
+    <StandaloneActionLayout
+      footer={<ConsoleFooter />}
+      backdrop="mesh"
+      marqueeScope={OPERATIONAL_MARQUEE_SCOPES.checkBalanceHub}
+    >
       <div className="space-y-10 sm:space-y-12">
         <header className="space-y-4 border-b border-dash pb-8">
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] dash-text-subtle">

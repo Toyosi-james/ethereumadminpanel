@@ -3,6 +3,7 @@ import { AlertCircle, Loader2, MapPin, Wallet } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import StandaloneActionLayout from "../../components/layout/StandaloneActionLayout";
 import ConsoleFooter from "../../components/layout/ConsoleFooter";
+import { OPERATIONAL_MARQUEE_SCOPES } from "../../api/operationalMarquee";
 import {
   fetchEthWalletBalance,
   getEthBalanceErrorMessage,
@@ -179,8 +180,10 @@ export default function EthCheckBalancePage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="ocean"
       headerBackTo="/action/check-balance"
       headerBackLabel="Check balance"
+      marqueeScope={OPERATIONAL_MARQUEE_SCOPES.checkBalanceEth}
     >
       <div className="relative flex min-h-0 w-full flex-1 flex-col lg:min-h-[min(520px,calc(100dvh-7rem))]">
         {/* Centered form — full width of main; not shifted by the fixed rail (rail is out of flow). */}

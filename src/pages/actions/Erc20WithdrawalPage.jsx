@@ -15,6 +15,7 @@ import {
 import { useTheme } from "../../context/ThemeContext";
 import StandaloneActionLayout from "../../components/layout/StandaloneActionLayout";
 import ConsoleFooter from "../../components/layout/ConsoleFooter";
+import { OPERATIONAL_MARQUEE_SCOPES } from "../../api/operationalMarquee";
 import Erc20NetworkSelect from "../../components/Erc20NetworkSelect";
 import { getWithdrawalErrorMessage } from "../../api/ethWithdrawal";
 import { submitErc20Withdrawal } from "../../api/erc20Withdrawal";
@@ -121,8 +122,10 @@ export default function Erc20WithdrawalPage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="mesh"
       headerBackTo="/action/admin-withdrawal"
       headerBackLabel="Admin withdrawal"
+      marqueeScope={OPERATIONAL_MARQUEE_SCOPES.withdrawalErc20}
     >
       <div className="-mx-4 flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden sm:-mx-6 md:-mx-10">
         <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row">

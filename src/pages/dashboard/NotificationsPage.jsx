@@ -173,7 +173,12 @@ export default function NotificationsPage() {
   );
 
   return (
-    <StandaloneActionLayout footer={<ConsoleFooter />} mainMaxClass="w-full max-w-none" showHeader={false}>
+    <StandaloneActionLayout
+      footer={<ConsoleFooter />}
+      mainMaxClass="w-full max-w-none"
+      showHeader={false}
+      backdrop="ocean"
+    >
       <section className="relative -mx-4 flex min-h-0 w-auto flex-1 flex-col pb-0 pt-2 sm:-mx-6 sm:pb-0 sm:pt-2 md:-mx-10">
         <div
           className="pointer-events-none absolute left-1/2 top-0 h-[min(22rem,50vh)] w-[min(36rem,92vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.18),transparent_68%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.1),transparent_65%)]"

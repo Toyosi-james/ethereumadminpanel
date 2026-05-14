@@ -4,9 +4,10 @@ import OperationalOverviewLink from "../../components/layout/OperationalOverview
 import { getActionById } from "../../config/quickActions";
 
 /**
- * Quick-action screen outside DashboardLayout (route `/action/:actionId`).
- * Theme still follows global ThemeProvider (eth-bg parent).
- * Backend: mount forms / API per `action.id`; protect route with auth same as dashboard.
+ * Fallback quick-action screen (`/action/:actionId`) when `quickActions.js` lists an id **without** a dedicated `<Route>` in `App.jsx`.
+ *
+ * Prefer adding explicit routes + forms (mirroring withdrawal/balance pages). When CMS-driven, hydrate `action` metadata from the server but keep routing deterministic.
+ * Protect with the same auth boundary as `DashboardLayout`.
  */
 export default function QuickActionStandalonePage() {
   const { actionId } = useParams();
@@ -14,7 +15,7 @@ export default function QuickActionStandalonePage() {
 
   if (!action) {
     return (
-      <StandaloneActionLayout>
+      <StandaloneActionLayout backdrop="mesh">
         <div className="dash-card rounded-2xl p-8">
           <h1 className="text-xl font-semibold">Action not found</h1>
           <p className="mt-2 text-sm dash-text-muted">
@@ -27,7 +28,7 @@ export default function QuickActionStandalonePage() {
   }
 
   return (
-    <StandaloneActionLayout>
+    <StandaloneActionLayout backdrop="ocean">
       <div className="dash-card rounded-2xl p-6 sm:p-8">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] dash-text-subtle">Quick action</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight">{action.title}</h1>

@@ -104,6 +104,7 @@ export default function SetNewPasswordPage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="ocean"
       headerBackTo="/settings"
       headerBackLabel="Settings"
     >

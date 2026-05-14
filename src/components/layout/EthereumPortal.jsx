@@ -1,6 +1,10 @@
 /**
- * Branded “Ethereum Portal” banner — visual only (no navigation).
- * Styling: `index.css` (`.ethereum-portal`, `.ethereum-portal--static`).
+ * Branded “Ethereum Portal” strip inside the dashboard admin card — visual only (no navigation).
+ * CSS mesh glow lives in `index.css` (`.ethereum-portal`, `.ethereum-portal--static`).
+ *
+ * **Lottie:** Global looping backgrounds belong in `actionPageBackdrops.jsx` (full viewport under chrome).
+ * Here you may optionally mount a **small** muted glyph inside `.ethereum-portal__mesh` — keep payloads tiny,
+ * `pointer-events-none`, and pause/hide when `prefers-reduced-motion`.
  */
 export default function EthereumPortal({
   label = "Ethereum Portal",

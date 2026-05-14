@@ -1,8 +1,13 @@
 import { http } from "./httpClient";
 
 /**
- * Path relative to `VITE_API_BASE_URL` (or same-origin if unset).
- * Backend: implement GET with Bearer token; return JSON body matching {@link AdminProfile}.
+ * Authenticated operator profile for dashboard chrome (`DashboardHome`, `SettingsPage`, `AdminProfilePage`).
+ *
+ * ### Contract
+ * - **`GET {@link ADMIN_ME_PATH}`** with Bearer auth (`httpClient`).
+ * - Normalize via {@link fetchAdminProfile}; UI falls back to {@link HARDCODED_ADMIN_PROFILE} when offline.
+ *
+ * Extend {@link AdminProfile} when backend adds fields (roles, KYC flags, etc.).
  */
 export const ADMIN_ME_PATH = "/admin/me";
 

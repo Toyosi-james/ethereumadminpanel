@@ -4,7 +4,10 @@ import { useNavigate } from "react-router-dom";
 
 /**
  * Fixed top bar (offset for sidebar). Main column scrolls underneath.
- * Backend: load `name` from auth context or `/me`; optional health hints from API.
+ *
+ * Backend-ready:
+ * - Replace hardcoded `name` with session claims from `/admin/me` ({@link fetchAdminProfile}) or a dedicated auth context once routing guards land (`App.jsx`).
+ * - Optional bell/count badges already hydrate via `adminNotifications.js` in `Sidebar.jsx`.
  */
 export default function Header({ onMenuToggle }) {
   const { dark, toggleTheme } = useTheme();

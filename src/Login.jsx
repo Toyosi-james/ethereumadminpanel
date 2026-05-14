@@ -1,13 +1,20 @@
 import { useState } from "react";
-import axios from "axios";
 import { Sun, Moon } from "lucide-react";
+import { extractAccessToken, loginAdmin } from "./api/auth";
 import { FaEthereum } from "react-icons/fa";
 import { useTheme } from "./context/ThemeContext";
-import { useNavigate } from "react-router-dom";
+import { DuskGradientMeshBackdrop } from "./components/layout/actionPageBackdrops";
+import { useLocation, useNavigate } from "react-router-dom";
 
+/**
+ * Public sign-in surface. Persists `localStorage.token` from {@link extractAccessToken} after {@link loginAdmin} succeeds.
+ * Background stack: `.eth-bg` → mesh canvas (`DuskGradientMeshBackdrop`) → radial pigment (`z-[2]`) → form (`z-10`). Future Lottie loops belong between mesh and pigment (see `actionPageBackdrops.jsx`).
+ */
 export default function Login() {
   const { dark, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const location = useLocation();
+  const resetDone = location.state?.passwordResetComplete === true;
   const [form, setForm] = useState({ adminUserName: "", adminPassword: "" });
 
   const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -15,22 +22,32 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      // Placeholder endpoint: swap with real auth API and token contract.
-      const res = await axios.post("YOUR_LOGIN_ENDPOINT", form);
-      localStorage.setItem("token", res.data.token);
-      // Navigate immediately to avoid visual flash from blocking dialogs.
+      const { raw } = await loginAdmin(form);
+      const token = extractAccessToken(raw);
+      if (token) localStorage.setItem("token", token);
       navigate("/dashboard");
     } catch (err) {
-      console.log(err);
-      alert("Login failed");
+      console.error(err);
+      const msg =
+        err?.response?.data?.message ??
+        err?.response?.data?.error ??
+        (typeof err?.message === "string" ? err.message : null);
+      alert(msg ?? "Login failed");
     }
   };
 
   return (
     <div className={`eth-bg relative flex min-h-screen transition-colors duration-500 ${dark ? "dark" : "light"}`}>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_10%,rgba(124,58,237,0.2),transparent_42%),radial-gradient(circle_at_90%_85%,rgba(34,211,238,0.12),transparent_45%)]" />
+      <DuskGradientMeshBackdrop dark={dark} variant="auth" position="absolute" />
+      <div
+        className={`pointer-events-none absolute inset-0 z-[2] ${
+          dark
+            ? "bg-[radial-gradient(circle_at_12%_10%,rgba(124,58,237,0.2),transparent_42%),radial-gradient(circle_at_90%_85%,rgba(34,211,238,0.12),transparent_45%)]"
+            : "bg-[radial-gradient(circle_at_12%_10%,rgba(99,102,241,0.15),transparent_44%),radial-gradient(circle_at_90%_85%,rgba(14,165,233,0.12),transparent_46%)]"
+        }`}
+      />
 
-      <div className="hidden w-1/2 items-center justify-center px-10 md:flex">
+      <div className="relative z-10 hidden w-1/2 items-center justify-center px-10 md:flex">
         <div className={`relative max-w-md text-left ${dark ? "text-white" : "text-gray-800"}`}>
           <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-dash bg-[var(--dash-surface)] px-4 py-2 shadow-[0_0_22px_-12px_var(--dash-glow-purple)]">
             <FaEthereum className="text-lg text-violet-400" aria-hidden />
@@ -47,7 +64,7 @@ export default function Login() {
         </div>
       </div>
 
-      <div className="relative flex w-full items-center justify-center px-4 py-12 md:w-1/2 md:px-8">
+      <div className="relative z-10 flex w-full items-center justify-center px-4 py-12 md:w-1/2 md:px-8">
         <button
           type="button"
           onClick={toggleTheme}
@@ -66,6 +83,17 @@ export default function Login() {
           }`}
         >
           {/* Compact form hierarchy: title + brand tag, then inputs, then primary action. */}
+          {resetDone ? (
+            <div
+              role="status"
+              className={`mb-5 rounded-xl border px-3 py-2.5 text-sm ${
+                dark ? "border-emerald-400/35 bg-emerald-500/10 text-emerald-100" : "border-emerald-300 bg-emerald-50 text-emerald-950"
+              }`}
+            >
+              Password updated. Sign in with your new password.
+            </div>
+          ) : null}
+
           <div className="mb-6 space-y-2">
             <h2 className="text-3xl font-bold tracking-tight">Welcome Back</h2>
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-violet-400">

@@ -3,6 +3,7 @@ import { AlertCircle, ChevronDown, Coins, Loader2, MapPin, Wallet } from "lucide
 import { useTheme } from "../../context/ThemeContext";
 import StandaloneActionLayout from "../../components/layout/StandaloneActionLayout";
 import ConsoleFooter from "../../components/layout/ConsoleFooter";
+import { OPERATIONAL_MARQUEE_SCOPES } from "../../api/operationalMarquee";
 import {
   ERC20_TOKEN_NETWORK_OPTIONS,
   MOCK_ERC20_BALANCE_RESPONSE,
@@ -336,8 +337,10 @@ export default function Erc20CheckBalancePage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="ocean"
       headerBackTo="/action/check-balance"
       headerBackLabel="Check balance"
+      marqueeScope={OPERATIONAL_MARQUEE_SCOPES.checkBalanceErc20}
     >
       <div className="relative flex min-h-0 w-full flex-1 flex-col lg:min-h-[min(520px,calc(100dvh-7rem))]">
         <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 sm:py-14">

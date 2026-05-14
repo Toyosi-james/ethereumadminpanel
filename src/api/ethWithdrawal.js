@@ -1,10 +1,11 @@
 import { http } from "./httpClient";
 
+/** Override default POST URL — falls through to `/admin/withdrawals/native` when unset (`httpClient` applies `VITE_API_BASE_URL`). */
 const NATIVE_ETH_PATH =
   import.meta.env.VITE_ETH_NATIVE_WITHDRAWAL_PATH ?? "/admin/withdrawals/native";
 
 /**
- * POST native ETH withdrawal to custody backend.
+ * POST native ETH withdrawal to custody backend (Bearer auth via {@link http}).
  * Expected JSON body matches server contract; adjust keys if your API differs.
  *
  * @param {{ customerId: string; withdrawalAddress: string; withdrawalAmount: string; adminPincode: string }} payload

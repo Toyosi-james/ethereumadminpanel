@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { LayoutDashboard, User, Bell, Settings, Hexagon, X } from "lucide-react";
+import { LayoutDashboard, LineChart, User, Bell, Settings, Hexagon, X } from "lucide-react";
 import { fetchAdminNotifications, HARDCODED_NOTIFICATIONS } from "../../api/adminNotifications";
 
 /**
@@ -10,6 +10,7 @@ import { fetchAdminNotifications, HARDCODED_NOTIFICATIONS } from "../../api/admi
  */
 const NAV_ITEMS = [
   { id: "overview", label: "Overview", path: "/dashboard", end: true },
+  { id: "markets", label: "Crypto markets and updates", path: "/markets", end: true },
   { id: "profile", label: "Profile", path: "/profile", end: true },
   { id: "notifications", label: "Notifications", path: "/notifications", end: true },
   { id: "settings", label: "Settings", path: "/settings" },
@@ -17,6 +18,7 @@ const NAV_ITEMS = [
 
 const ICONS = {
   overview: LayoutDashboard,
+  markets: LineChart,
   profile: User,
   notifications: Bell,
   settings: Settings,

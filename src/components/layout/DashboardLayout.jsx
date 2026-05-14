@@ -2,15 +2,17 @@ import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 
-/** Matches `Header` fixed height so main content clears the bar */
-const MAIN_TOP_PAD = "pt-[7rem]";
+/** Matches `Header` fixed height (`h-[5.25rem] sm:h-[5.5rem]`) so content sits flush under the bar */
+const MAIN_TOP_PAD = "pt-[5.25rem] sm:pt-[5.5rem]";
 
 /**
- * Shell for authenticated dashboard routes.
- * Sidebar stays fixed; header is fixed to the viewport (offset by sidebar); only
- * `main` scrolls so content passes beneath the glass header.
+ * Shell for authenticated dashboard routes (`/dashboard`, `/profile`, `/notifications`, `/settings`).
  *
- * Backend: wrap `children` with route guards and pass layout-level props from loaders.
+ * Layout behavior:
+ * - Sidebar + header stay fixed; **`main`** scrolls (`MAIN_TOP_PAD` tracks header height exactly).
+ * - Child routes supply content only — no data fetching here (keep loaders in page components or future route APIs).
+ *
+ * Backend-ready: gate this layout behind auth (see `App.jsx`) so `/dashboard` never flashes protected chrome anonymously.
  */
 export default function DashboardLayout({ children }) {
   // Single source of truth for mobile drawer state (sidebar + backdrop + header toggle).

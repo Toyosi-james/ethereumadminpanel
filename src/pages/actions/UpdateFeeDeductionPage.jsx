@@ -232,6 +232,7 @@ export default function UpdateFeeDeductionPage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="mesh"
       headerBackTo="/dashboard"
       headerBackLabel="Operational overview"
     >

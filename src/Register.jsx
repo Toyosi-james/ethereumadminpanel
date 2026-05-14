@@ -1,10 +1,15 @@
 import { useState } from "react";
-import axios from "axios";
+import { registerAdmin } from "./api/auth";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "./context/ThemeContext";
 import { FaEthereum } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { DuskGradientMeshBackdrop } from "./components/layout/actionPageBackdrops";
 
+/**
+ * Public onboarding form — POST body from `handleRegister` matches `registerAdmin` (`src/api/auth.js`).
+ * Background stacking matches Login: mesh → optional future Lottie (see `actionPageBackdrops.jsx`) → radial overlays → form.
+ */
 export default function Register() {
   const { dark, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -27,7 +32,7 @@ export default function Register() {
   const handleRegister = async (e) => {
     e.preventDefault();
 
-    // Keep API payload explicit so backend contracts stay obvious.
+    // Keep API payload explicit — extend when backend expects `gender`, invite tokens, etc.
     const payload = {
       adminID: form.adminID,
       adminUserName: form.adminUserName,
@@ -38,22 +43,31 @@ export default function Register() {
     };
 
     try {
-      // Placeholder endpoint: replace with real register path.
-      await axios.post("YOUR_REGISTER_ENDPOINT", payload);
+      await registerAdmin(payload);
       alert("Account created");
-
       navigate("/login");
     } catch (err) {
-      console.log(err);
-      alert("Error creating account");
+      console.error(err);
+      const msg =
+        err?.response?.data?.message ??
+        err?.response?.data?.error ??
+        (typeof err?.message === "string" ? err.message : null);
+      alert(msg ?? "Error creating account");
     }
   };
 
   return (
     <div className={`eth-bg relative flex min-h-screen transition-colors duration-500 ${dark ? "dark" : "light"}`}>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_8%,rgba(124,58,237,0.2),transparent_42%),radial-gradient(circle_at_86%_90%,rgba(34,211,238,0.12),transparent_45%)]" />
+      <DuskGradientMeshBackdrop dark={dark} variant="auth" position="absolute" />
+      <div
+        className={`pointer-events-none absolute inset-0 z-[2] ${
+          dark
+            ? "bg-[radial-gradient(circle_at_10%_8%,rgba(124,58,237,0.2),transparent_42%),radial-gradient(circle_at_86%_90%,rgba(34,211,238,0.12),transparent_45%)]"
+            : "bg-[radial-gradient(circle_at_10%_8%,rgba(99,102,241,0.14),transparent_44%),radial-gradient(circle_at_86%_90%,rgba(14,165,233,0.11),transparent_46%)]"
+        }`}
+      />
 
-      <div className="hidden w-1/2 items-center justify-center px-10 md:flex">
+      <div className="relative z-10 hidden w-1/2 items-center justify-center px-10 md:flex">
         <div className={`relative max-w-md text-left ${dark ? "text-white" : "text-gray-800"}`}>
           <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-dash bg-[var(--dash-surface)] px-4 py-2 shadow-[0_0_22px_-12px_var(--dash-glow-purple)]">
             <FaEthereum className="text-lg text-violet-400" aria-hidden />
@@ -69,7 +83,7 @@ export default function Register() {
         </div>
       </div>
 
-      <div className="relative flex w-full items-center justify-center px-4 py-10 md:w-1/2 md:px-8">
+      <div className="relative z-10 flex w-full items-center justify-center px-4 py-10 md:w-1/2 md:px-8">
         <button
           type="button"
           onClick={toggleTheme}

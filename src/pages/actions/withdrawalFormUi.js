@@ -1,5 +1,6 @@
 /**
  * Shared compact form chrome for native ETH + ERC-20 withdrawal pages (less vertical scroll).
+ * Pure styling helpers — submit payloads are built in page components and posted through `src/api/ethWithdrawal.js` / `erc20Withdrawal.js`.
  */
 
 export function withdrawalFieldBase(dark) {

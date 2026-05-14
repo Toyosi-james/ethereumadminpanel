@@ -97,6 +97,7 @@ export default function CreatePinPage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="mesh"
       headerBackTo="/settings"
       headerBackLabel="Settings"
     >

@@ -3,6 +3,7 @@ import { AlertCircle, Check, CheckCircle2, ChevronDown, KeyRound, Loader2, Walle
 import { useTheme } from "../../context/ThemeContext";
 import StandaloneActionLayout from "../../components/layout/StandaloneActionLayout";
 import ConsoleFooter from "../../components/layout/ConsoleFooter";
+import { OPERATIONAL_MARQUEE_SCOPES } from "../../api/operationalMarquee";
 import {
   fetchUpdateGeneratedWalletStatus,
   getGeneratedWalletStatusUpdateErrorMessage,
@@ -37,6 +38,7 @@ const BOOL_OPTIONS = [
   { value: "false", label: "False" },
 ];
 
+/** Custom dropdown (not `<select>`) so the menu matches vault styling. */
 function BooleanDropdown({ id, label, value, onChange, dark, disabled }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
@@ -124,7 +126,9 @@ function BooleanDropdown({ id, label, value, onChange, dark, disabled }) {
                     setOpen(false);
                   }}
                 >
-                  <span className={`text-sm font-semibold tracking-tight ${dark ? "text-white" : "text-slate-900"}`}>
+                  <span
+                    className={`text-sm font-semibold tracking-tight ${dark ? "text-white" : "text-slate-900"}`}
+                  >
                     {opt.label}
                   </span>
                   <span className="flex w-5 shrink-0 justify-center" aria-hidden>
@@ -143,7 +147,7 @@ function BooleanDropdown({ id, label, value, onChange, dark, disabled }) {
 }
 
 /**
- * Admin form for generated-wallet active / locked flags — same UX as {@link UpdateWalletStatusPage}.
+ * Admin form for generated-wallet active / locked flags — layout matches UpdateWalletStatusPage; dusk mesh replaces ocean waves on canvas only.
  * Route: `/action/update-generated-wallet-status`.
  * Backend: `POST` JSON `{ walletId, isActive, isLocked }` — path from `VITE_GENERATED_WALLET_STATUS_UPDATE_PATH`.
  */
@@ -213,12 +217,22 @@ export default function UpdateGeneratedWalletStatusPage() {
       mainMaxClass="w-full max-w-none"
       mainFill
       denseMain
+      backdrop="mesh"
       headerBackTo="/dashboard"
       headerBackLabel="Operational overview"
+      marqueeScope={OPERATIONAL_MARQUEE_SCOPES.updateGeneratedWalletStatus}
     >
       <div className="relative flex min-h-0 w-full flex-1 flex-col">
-        <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 sm:py-14">
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-0 py-10 sm:py-14">
           <div className="w-full max-w-md text-center">
+            <div
+              className={`pointer-events-none absolute left-1/2 top-1/2 h-[20rem] w-[min(86vw,34rem)] -translate-x-1/2 -translate-y-[55%] rounded-full blur-3xl ${
+                dark
+                  ? "bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.17)_0%,rgba(99,102,241,0.14)_44%,transparent_74%)]"
+                  : "bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.2)_0%,rgba(129,140,248,0.14)_46%,transparent_76%)]"
+              }`}
+              aria-hidden
+            />
             <form
               onSubmit={handleSubmit}
               autoComplete="off"
@@ -245,7 +259,7 @@ export default function UpdateGeneratedWalletStatusPage() {
               ) : null}
 
               <div className="relative z-10">
-                <div className="relative mb-8 text-center">
+              <div className="relative mb-8 text-center">
                   {!dark ? (
                     <div
                       className="pointer-events-none absolute -left-6 -right-6 -top-4 h-24 bg-[radial-gradient(ellipse_80%_100%_at_50%_0%,rgba(124,58,237,0.12),transparent_65%)]"

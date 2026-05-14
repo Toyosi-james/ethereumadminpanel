@@ -546,3 +546,39 @@ a.quick-action-route-card:active {
   box-shadow: 0 0 10px var(--dash-ring-live);
 }
 
+/* Operational ticker (Dashboard + standalone console routes) */
+@keyframes operational-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.operational-marquee-track {
+  animation: operational-marquee-scroll var(--operational-marquee-duration, 52s) linear infinite;
+  will-change: transform;
+}
+
+.operational-marquee-wrap:hover .operational-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .operational-marquee-track {
+    animation: none;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.35rem;
+    padding-inline: 0.5rem;
+  }
+
+  .operational-marquee-wrap:hover .operational-marquee-track {
+    animation-play-state: running;
+  }
+}
+

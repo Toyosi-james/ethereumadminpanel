@@ -58,7 +58,7 @@ export default function SettingsPage() {
     "group relative overflow-hidden rounded-xl bg-[var(--dash-surface)] p-4 shadow-[inset_0_1px_0_rgba(16,185,129,0.06)] ring-1 ring-emerald-400/[0.18] transition duration-200 hover:shadow-[0_12px_36px_-22px_rgba(16,185,129,0.28)] hover:ring-emerald-400/40 dark:ring-emerald-500/14 dark:hover:ring-emerald-400/40";
 
   return (
-    <StandaloneActionLayout footer={<ConsoleFooter />} mainMaxClass="max-w-4xl" mainFill>
+    <StandaloneActionLayout footer={<ConsoleFooter />} mainMaxClass="max-w-4xl" mainFill backdrop="ocean">
       <section className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-4 py-8">
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 h-[min(28rem,55vh)] w-[min(32rem,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.14),transparent_68%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.1),transparent_65%)]"

@@ -1,8 +1,14 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+// When backend sessions are live: import ProtectedRoute from "./components/auth/ProtectedRoute";
+// and wrap dashboard/profile/notifications/settings + each `/action/*` route, e.g.
+// element={<ProtectedRoute><DashboardHome /></ProtectedRoute>}
 import Login from "./Login";
 import Register from "./Register";
 import ForgotPassword from "./ForgotPassword";
+import ResetPasswordPage from "./ResetPasswordPage";
 import DashboardHome from "./pages/dashboard/DashboardHome";
+import CryptoMarketsPage from "./pages/dashboard/CryptoMarketsPage";
+import UpdatesPage from "./pages/dashboard/UpdatesPage";
 import AdminProfilePage from "./pages/dashboard/AdminProfilePage";
 import NotificationsPage from "./pages/dashboard/NotificationsPage";
 import SettingsPage from "./pages/dashboard/SettingsPage";
@@ -23,7 +29,12 @@ import UpdateGeneratedWalletStatusPage from "./pages/actions/UpdateGeneratedWall
 import UpdateFeeDeductionPage from "./pages/actions/UpdateFeeDeductionPage";
 
 /**
- * Route table — add loaders/guards when backend auth is enforced globally.
+ * Application route table (React Router).
+ *
+ * **`ProtectedRoute` is disabled until backend auth is wired** — see commented import above.
+ * The **`401` interceptor** in `api/httpClient.js` may still redirect to `/login`; disable or adjust there if it interferes during local UI-only work.
+ *
+ * Background artwork: `components/layout/actionPageBackdrops.jsx` (`ocean` / `mesh` on standalone routes).
  */
 export default function App() {
   return (
@@ -32,6 +43,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/forgot" element={<ForgotPassword />} />
+      <Route path="/forgot/reset" element={<ResetPasswordPage />} />
       {/* Quick actions: top-level paths — specific pages before the generic `:actionId` route */}
       <Route path="/action/check-balance" element={<CheckBalancePage />} />
       <Route path="/action/check-balance/eth" element={<EthCheckBalancePage />} />
@@ -44,6 +56,8 @@ export default function App() {
       <Route path="/action/admin-withdrawal/erc20" element={<Erc20WithdrawalPage />} />
       <Route path="/action/:actionId" element={<QuickActionStandalonePage />} />
       <Route path="/dashboard" element={<DashboardHome />} />
+      <Route path="/markets" element={<CryptoMarketsPage />} />
+      <Route path="/updates" element={<UpdatesPage />} />
       <Route path="/profile" element={<AdminProfilePage />} />
       <Route path="/dashboard/profile" element={<Navigate to="/profile" replace />} />
       <Route path="/notifications" element={<NotificationsPage />} />

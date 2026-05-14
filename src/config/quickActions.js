@@ -1,6 +1,9 @@
 /**
- * Quick operations — ids and titles for dashboard cards and `/action/:id` pages (not under /dashboard).
- * Backend: replace with `GET /admin/actions` (id + label + path) or merge with RBAC.
+ * Quick operations — ids and titles for dashboard cards and `/action/:id` pages (not under `/dashboard`).
+ *
+ * Backend-ready:
+ * - Replace this static array with `GET /admin/quick-actions` (or CMS/RBAC-driven payload) and map into the same `{ id, title, toneIndex }` shape.
+ * - Route paths stay derived via {@link actionPath}; ensure server returns ids that match concrete `<Route>` entries in `App.jsx` before falling through to `QuickActionStandalonePage`.
  */
 export const QUICK_ACTIONS = [
   { id: "check-balance", title: "Check Balance", toneIndex: 0 },
